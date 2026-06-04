@@ -1,0 +1,392 @@
+/* ==========================================================================
+   404 PREMIUM ANIMATED ERROR PAGE STYLING
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #030712;
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair; /* Custom tech-feel cursor */
+}
+
+/* ==========================================================================
+   BACKGROUND EFFECTS
+   ========================================================================== */
+#particleCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.mouse-spotlight {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+}
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.1) 50%,
+        rgba(0,0,0,0.1)
+    );
+    background-size: 100% 4px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* ==========================================================================
+   FLOATING ICONS
+   ========================================================================== */
+.floating-icons {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+.icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.03);
+    animation: floatIcon linear infinite;
+}
+.icon-1 { font-size: 12rem; top: 10%; left: 5%; animation-duration: 25s; }
+.icon-2 { font-size: 8rem; bottom: 15%; right: 10%; animation-duration: 20s; animation-direction: reverse; }
+.icon-3 { font-size: 6rem; top: 20%; right: 20%; animation-duration: 18s; }
+.icon-4 { font-size: 5rem; bottom: 30%; left: 15%; animation-duration: 22s; animation-direction: reverse; }
+.icon-5 { font-size: 7rem; top: 60%; right: 30%; animation-duration: 28s; }
+.icon-6 { font-size: 9rem; top: 40%; left: 25%; animation-duration: 30s; animation-direction: reverse; }
+
+@keyframes floatIcon {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-40px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* ==========================================================================
+   MAIN ERROR CARD
+   ========================================================================== */
+.error-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    padding: 24px;
+    text-align: center;
+    z-index: 10;
+}
+
+.error-card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(108, 92, 231, 0.2);
+    padding: 60px 40px;
+    border-radius: 32px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.05);
+    overflow: hidden;
+    animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Inner Glow Orbs */
+.glow-orb {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+    opacity: 0.4;
+}
+.glow-orb-1 {
+    top: -50px;
+    left: -50px;
+    background: #6C5CE7;
+    animation: orbPulse 8s ease-in-out infinite alternate;
+}
+.glow-orb-2 {
+    bottom: -50px;
+    right: -50px;
+    background: #EC4899;
+    animation: orbPulse 10s ease-in-out infinite alternate-reverse;
+}
+@keyframes orbPulse {
+    0% { transform: scale(1); opacity: 0.3; }
+    100% { transform: scale(1.5); opacity: 0.6; }
+}
+
+/* ==========================================================================
+   TORN TICKET ANIMATION
+   ========================================================================== */
+.torn-ticket {
+    position: relative;
+    height: 80px;
+    width: 120px;
+    margin: 0 auto 30px auto;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+.ticket-half {
+    color: var(--primary, #6C5CE7);
+    font-size: 4rem;
+    position: absolute;
+    transition: all 0.5s ease;
+}
+.ticket-left {
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    animation: tearLeft 3s infinite ease-in-out alternate;
+}
+.ticket-right {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    animation: tearRight 3s infinite ease-in-out alternate;
+}
+@keyframes tearLeft {
+    0% { transform: translateX(0) rotate(0); filter: drop-shadow(0 0 15px rgba(108, 92, 231, 0.5)); }
+    100% { transform: translateX(-15px) rotate(-10deg); filter: drop-shadow(0 0 5px rgba(108, 92, 231, 0.2)); }
+}
+@keyframes tearRight {
+    0% { transform: translateX(0) rotate(0); filter: drop-shadow(0 0 15px rgba(108, 92, 231, 0.5)); }
+    100% { transform: translateX(15px) rotate(10deg); filter: drop-shadow(0 0 5px rgba(108, 92, 231, 0.2)); }
+}
+
+/* ==========================================================================
+   TEXT TYPOGRAPHY & GLITCH
+   ========================================================================== */
+.error-code {
+    font-size: 8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    text-shadow: 0 10px 30px rgba(108, 92, 231, 0.5);
+}
+
+/* CSS Glitch Effect */
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #EC4899;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 83px, 0); }
+    20% { clip: rect(74px, 9999px, 73px, 0); }
+    40% { clip: rect(31px, 9999px, 8px, 0); }
+    60% { clip: rect(69px, 9999px, 34px, 0); }
+    80% { clip: rect(48px, 9999px, 49px, 0); }
+    100% { clip: rect(93px, 9999px, 14px, 0); }
+}
+@keyframes glitch-anim2 {
+    0% { clip: rect(25px, 9999px, 76px, 0); }
+    20% { clip: rect(3px, 9999px, 52px, 0); }
+    40% { clip: rect(89px, 9999px, 73px, 0); }
+    60% { clip: rect(50px, 9999px, 35px, 0); }
+    80% { clip: rect(84px, 9999px, 21px, 0); }
+    100% { clip: rect(11px, 9999px, 81px, 0); }
+}
+
+.error-headline {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+    height: 36px;
+}
+.type-cursor {
+    animation: blink 1s step-end infinite;
+    color: #6C5CE7;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.error-summary {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   SEARCH ANIMATION
+   ========================================================================== */
+.search-animation {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 40px auto;
+    z-index: 2;
+}
+.search-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(108, 92, 231, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #6C5CE7;
+    border: 1px solid rgba(108, 92, 231, 0.4);
+    animation: searchPulse 2s infinite;
+}
+.search-path {
+    position: absolute;
+    top: 50%;
+    left: 120%;
+    width: 80px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-50%);
+    overflow: hidden;
+}
+.search-dot {
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 10px;
+    height: 2px;
+    background: #6C5CE7;
+    box-shadow: 0 0 10px #6C5CE7;
+    animation: searchScan 2s infinite;
+}
+@keyframes searchPulse {
+    0% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(108, 92, 231, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+}
+@keyframes searchScan {
+    0% { left: -10px; }
+    100% { left: 100%; }
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.action-dock {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+}
+.action-dock a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 14px 28px;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 0.95rem;
+}
+.btn-home {
+    background: linear-gradient(135deg, #6C5CE7, #5A4BD1);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+}
+.btn-home:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(108, 92, 231, 0.5);
+}
+.btn-explore {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-explore:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   TERMINAL FOOTER
+   ========================================================================== */
+.error-id {
+    font-size: 0.75rem;
+    color: #475569;
+    font-family: monospace;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+.error-id span { display: inline-block; }
+#errorId { color: #6C5CE7; font-weight: bold; }
+.separator { color: #334155; }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 768px) {
+    .error-code { font-size: 6rem; }
+    .error-headline { font-size: 1.4rem; height: 30px; }
+    .action-dock { flex-direction: column; }
+    .error-card { padding: 40px 24px; }
+}
+@media (max-width: 480px) {
+    .error-code { font-size: 5rem; }
+    .error-headline { font-size: 1.2rem; height: 26px; }
+    .error-summary { font-size: 0.95rem; }
+    .torn-ticket { height: 60px; margin-bottom: 20px; }
+    .ticket-half { font-size: 3rem; }
+}
